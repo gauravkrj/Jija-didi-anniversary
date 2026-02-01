@@ -213,8 +213,14 @@ footer {
     .hero h2 { font-size: 1.5rem; }
     
     :root {
-        --card-width: 90vw;
-        --card-height: 60vh;
+        --card-width: 85vw;
+        /* Remove fixed height dependency, let aspect ratio drive it */
+    }
+
+    .card-inner {
+        width: var(--card-width);
+        height: auto;
+        aspect-ratio: 2 / 3;
     }
 }
 

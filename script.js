@@ -135,10 +135,19 @@ document.addEventListener('DOMContentLoaded', () => {
     // Try to play immediately, and also on first user interaction if blocked
     attemptAutoplay();
 
-    document.addEventListener('click', function firstClick() {
+    const triggerMusic = () => {
         if (!isPlaying) {
             attemptAutoplay();
         }
-        document.removeEventListener('click', firstClick);
-    }, { once: true });
+        // Remove listeners once triggered
+        window.removeEventListener('click', triggerMusic);
+        window.removeEventListener('touchstart', triggerMusic);
+        window.removeEventListener('scroll', triggerMusic);
+        window.removeEventListener('keydown', triggerMusic);
+    };
+
+    window.addEventListener('click', triggerMusic);
+    window.addEventListener('touchstart', triggerMusic);
+    window.addEventListener('scroll', triggerMusic);
+    window.addEventListener('keydown', triggerMusic);
 });
