@@ -94,4 +94,51 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Initial call
     transformCards();
+
+    // Background Music Logic
+    const audio = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-toggle');
+    let isPlaying = false;
+
+    const toggleMusic = () => {
+        if (isPlaying) {
+            audio.pause();
+            musicBtn.innerHTML = '🎵 Play Music';
+            musicBtn.classList.remove('playing');
+        } else {
+            audio.play().then(() => {
+                musicBtn.innerHTML = '⏸ Pause Music';
+                musicBtn.classList.add('playing');
+            }).catch(e => {
+                console.log("Audio play failed:", e);
+            });
+        }
+        isPlaying = !isPlaying;
+    };
+
+    musicBtn.addEventListener('click', toggleMusic);
+
+    // Attempt Autoplay
+    // Many browsers block this, so we handle the promise rejection silently
+    // If it works, great. If not, user has the button.
+    const attemptAutoplay = () => {
+        audio.volume = 0.5; // Start with 50% volume
+        audio.play().then(() => {
+            isPlaying = true;
+            musicBtn.innerHTML = '⏸ Pause Music';
+            musicBtn.classList.add('playing');
+        }).catch(error => {
+            console.log("Autoplay blocked, waiting for user interaction");
+        });
+    };
+
+    // Try to play immediately, and also on first user interaction if blocked
+    attemptAutoplay();
+
+    document.addEventListener('click', function firstClick() {
+        if (!isPlaying) {
+            attemptAutoplay();
+        }
+        document.removeEventListener('click', firstClick);
+    }, { once: true });
 });
